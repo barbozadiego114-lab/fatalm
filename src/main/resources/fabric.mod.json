@@ -11,7 +11,7 @@
   },
   "mixins": ["fatal.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.20.1",
+    "fabricloader": ">=0.19.5",
     "fabric-api": "*",
     "minecraft": "1.21.11"
   }
