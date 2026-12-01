@@ -15,13 +15,13 @@ public class FatalHUD {
     private int selectedCat = 0;
     private final String[] CATS = {"Combat","Movement","Player","Render","World"};
 
-    // posição do mouse via GLFW direto — sem usar mc.mouse
     private double[] mousePos() {
         MinecraftClient mc = MinecraftClient.getInstance();
         double[] x = new double[1], y = new double[1];
         GLFW.glfwGetCursorPos(mc.getWindow().getHandle(), x, y);
-        double scale = mc.getWindow().getScaleFactor();
-        return new double[]{ x[0] / scale, y[0] / scale };
+        int scale = mc.getWindow().getScaleFactor();
+        double s = scale <= 0 ? 1.0 : (double) scale;
+        return new double[]{ x[0] / s, y[0] / s };
     }
 
     public void render(DrawContext ctx) {
@@ -69,38 +69,38 @@ public class FatalHUD {
 
         switch (selectedCat) {
             case 0 -> {
-                py = mod(ctx,mc,"Kill Aura",   px,py,mx,my,lmb,now,()->FatalClient.killAura.enabled^=true,  FatalClient.killAura.enabled);
-                py = mod(ctx,mc,"Aimbot",      px,py,mx,my,lmb,now,()->FatalClient.aimbot.enabled^=true,    FatalClient.aimbot.enabled);
-                py = mod(ctx,mc,"Auto Mace",   px,py,mx,my,lmb,now,()->FatalClient.autoMace.enabled^=true,  FatalClient.autoMace.enabled);
-                py = mod(ctx,mc,"Anti Knockback",px,py,mx,my,lmb,now,()->FatalClient.antiKB.enabled^=true,  FatalClient.antiKB.enabled);
-                py = mod(ctx,mc,"Criticals",   px,py,mx,my,lmb,now,()->FatalClient.criticals.enabled^=true, FatalClient.criticals.enabled);
-                py = mod(ctx,mc,"Auto Armor",  px,py,mx,my,lmb,now,()->FatalClient.autoArmor.enabled^=true, FatalClient.autoArmor.enabled);
+                py = mod(ctx,mc,"Kill Aura",    px,py,mx,my,lmb,now,()->FatalClient.killAura.enabled^=true,   FatalClient.killAura.enabled);
+                py = mod(ctx,mc,"Aimbot",       px,py,mx,my,lmb,now,()->FatalClient.aimbot.enabled^=true,     FatalClient.aimbot.enabled);
+                py = mod(ctx,mc,"Auto Mace",    px,py,mx,my,lmb,now,()->FatalClient.autoMace.enabled^=true,   FatalClient.autoMace.enabled);
+                py = mod(ctx,mc,"Anti KB",      px,py,mx,my,lmb,now,()->FatalClient.antiKB.enabled^=true,     FatalClient.antiKB.enabled);
+                py = mod(ctx,mc,"Criticals",    px,py,mx,my,lmb,now,()->FatalClient.criticals.enabled^=true,  FatalClient.criticals.enabled);
+                py = mod(ctx,mc,"Auto Armor",   px,py,mx,my,lmb,now,()->FatalClient.autoArmor.enabled^=true,  FatalClient.autoArmor.enabled);
             }
             case 1 -> {
-                py = mod(ctx,mc,"Fly",         px,py,mx,my,lmb,now,()->FatalClient.fly.enabled^=true,       FatalClient.fly.enabled);
-                py = mod(ctx,mc,"Boat Fly",    px,py,mx,my,lmb,now,()->FatalClient.boatFly.enabled^=true,   FatalClient.boatFly.enabled);
-                py = mod(ctx,mc,"No Fall",     px,py,mx,my,lmb,now,()->FatalClient.noFall.enabled^=true,    FatalClient.noFall.enabled);
-                py = mod(ctx,mc,"Sprint",      px,py,mx,my,lmb,now,()->FatalClient.sprint.enabled^=true,    FatalClient.sprint.enabled);
-                py = mod(ctx,mc,"Spider",      px,py,mx,my,lmb,now,()->FatalClient.spider.enabled^=true,    FatalClient.spider.enabled);
+                py = mod(ctx,mc,"Fly",          px,py,mx,my,lmb,now,()->FatalClient.fly.enabled^=true,        FatalClient.fly.enabled);
+                py = mod(ctx,mc,"Boat Fly",     px,py,mx,my,lmb,now,()->FatalClient.boatFly.enabled^=true,    FatalClient.boatFly.enabled);
+                py = mod(ctx,mc,"No Fall",      px,py,mx,my,lmb,now,()->FatalClient.noFall.enabled^=true,     FatalClient.noFall.enabled);
+                py = mod(ctx,mc,"Sprint",       px,py,mx,my,lmb,now,()->FatalClient.sprint.enabled^=true,     FatalClient.sprint.enabled);
+                py = mod(ctx,mc,"Spider",       px,py,mx,my,lmb,now,()->FatalClient.spider.enabled^=true,     FatalClient.spider.enabled);
             }
             case 2 -> {
-                py = mod(ctx,mc,"FreeCam",     px,py,mx,my,lmb,now,()->FatalClient.freeCam.enabled^=true,   FatalClient.freeCam.enabled);
-                py = mod(ctx,mc,"Asas Visuais",px,py,mx,my,lmb,now,()->FatalClient.wings.enabled^=true,     FatalClient.wings.enabled);
+                py = mod(ctx,mc,"FreeCam",      px,py,mx,my,lmb,now,()->FatalClient.freeCam.enabled^=true,    FatalClient.freeCam.enabled);
+                py = mod(ctx,mc,"Asas Visuais", px,py,mx,my,lmb,now,()->FatalClient.wings.enabled^=true,     FatalClient.wings.enabled);
                 py = mod(ctx,mc,"Aura §7["+FatalClient.playerAura.getThemeName()+"]",px,py,mx,my,lmb,now,
                         ()->{if(FatalClient.playerAura.enabled)FatalClient.playerAura.nextTheme();else FatalClient.playerAura.enabled=true;},
                         FatalClient.playerAura.enabled);
-                py = mod(ctx,mc,"Auto Totem",  px,py,mx,my,lmb,now,()->FatalClient.autoTotem.enabled^=true, FatalClient.autoTotem.enabled);
+                py = mod(ctx,mc,"Auto Totem",   px,py,mx,my,lmb,now,()->FatalClient.autoTotem.enabled^=true, FatalClient.autoTotem.enabled);
             }
             case 3 -> {
-                py = mod(ctx,mc,"Chest ESP",   px,py,mx,my,lmb,now,()->FatalClient.chestESP.enabled^=true,  FatalClient.chestESP.enabled);
-                py = mod(ctx,mc,"Nametags",    px,py,mx,my,lmb,now,()->FatalClient.nametags.enabled^=true,  FatalClient.nametags.enabled);
+                py = mod(ctx,mc,"Chest ESP",    px,py,mx,my,lmb,now,()->FatalClient.chestESP.enabled^=true,   FatalClient.chestESP.enabled);
+                py = mod(ctx,mc,"Nametags",     px,py,mx,my,lmb,now,()->FatalClient.nametags.enabled^=true,   FatalClient.nametags.enabled);
                 py = mod(ctx,mc,"Tema §7["+FatalClient.worldTheme.getThemeName()+"]",px,py,mx,my,lmb,now,
                         ()->{if(FatalClient.worldTheme.enabled)FatalClient.worldTheme.nextTheme();else FatalClient.worldTheme.enabled=true;},
                         FatalClient.worldTheme.enabled);
             }
             case 4 -> {
-                py = mod(ctx,mc,"XRay",        px,py,mx,my,lmb,now,()->FatalClient.xray.enabled^=true,      FatalClient.xray.enabled);
-                py = mod(ctx,mc,"Auto Farm",   px,py,mx,my,lmb,now,()->FatalClient.autoFarm.enabled^=true,  FatalClient.autoFarm.enabled);
+                py = mod(ctx,mc,"XRay",         px,py,mx,my,lmb,now,()->FatalClient.xray.enabled^=true,       FatalClient.xray.enabled);
+                py = mod(ctx,mc,"Auto Farm",    px,py,mx,my,lmb,now,()->FatalClient.autoFarm.enabled^=true,   FatalClient.autoFarm.enabled);
                 py = mod(ctx,mc,"Chest Stealer",px,py,mx,my,lmb,now,()->FatalClient.chestStealer.enabled^=true,FatalClient.chestStealer.enabled);
             }
         }
