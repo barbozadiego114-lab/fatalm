@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "fatal",
+  "version": "1.0.0",
+  "name": "Fatal",
+  "environment": "client",
+  "entrypoints": {
+    "main":   ["com.fatal.FatalMod"],
+    "client": ["com.fatal.FatalClient"]
+  },
+  "mixins": ["fatal.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.9",
+    "fabric": "*",
+    "minecraft": "1.20.4"
+  }
+}
