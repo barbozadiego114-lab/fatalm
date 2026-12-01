@@ -35,8 +35,8 @@ public class FatalHUD {
         if (themeColor != 0)
             ctx.fill(0, 0, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight(), themeColor);
 
-        double mx = mc.mouse.getX() / mc.getWindow().getScaleFactor();
-        double my = mc.mouse.getY() / mc.getWindow().getScaleFactor();
+        double mx = mc.mouse.getX() / (double) mc.getWindow().getScaleFactor();
+        double my = mc.mouse.getY() / (double) mc.getWindow().getScaleFactor();
         boolean lmb = GLFW.glfwGetMouseButton(h, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS
                 && now - lastClick > 200;
 
