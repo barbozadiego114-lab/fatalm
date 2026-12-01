@@ -15,13 +15,16 @@ public class FatalHUD {
     private int selectedCat = 0;
     private final String[] CATS = {"Combat","Movement","Player","Render","World"};
 
-    private double[] mousePos() {
-        MinecraftClient mc = MinecraftClient.getInstance();
-        double[] x = new double[1], y = new double[1];
-        GLFW.glfwGetCursorPos(mc.getWindow().getHandle(), x, y);
-        double scale = mc.getWindow().getScaleFactor();
-        double s = scale <= 0.0 ? 1.0 : scale;
-        return new double[]{ x[0] / s, y[0] / s };
+    private double[] mousePos(MinecraftClient mc) {
+        double[] cx = new double[1], cy = new double[1];
+        GLFW.glfwGetCursorPos(mc.getWindow().getHandle(), cx, cy);
+        int fw = mc.getWindow().getFramebufferWidth();
+        int fh = mc.getWindow().getFramebufferHeight();
+        int sw = mc.getWindow().getScaledWidth();
+        int sh = mc.getWindow().getScaledHeight();
+        double sx = fw > 0 ? (cx[0] / fw) * sw : cx[0];
+        double sy = fh > 0 ? (cy[0] / fh) * sh : cy[0];
+        return new double[]{ sx, sy };
     }
 
     public void render(DrawContext ctx) {
@@ -42,7 +45,7 @@ public class FatalHUD {
         if (themeColor != 0)
             ctx.fill(0, 0, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight(), themeColor);
 
-        double[] mp = mousePos();
+        double[] mp = mousePos(mc);
         double mx = mp[0], my = mp[1];
         boolean lmb = GLFW.glfwGetMouseButton(h, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS
                 && now - lastClick > 200;
@@ -53,15 +56,15 @@ public class FatalHUD {
         ctx.drawText(mc.textRenderer, "§c§lFATAL §7Client  §8[Del=panic]", px + 3, py + 3, 0xFFFFFFFF, false);
         py += 14;
 
-        int cx = px;
+        int cx2 = px;
         for (int i = 0; i < CATS.length; i++) {
             int cc = i == selectedCat ? 0xFFc0392b : 0xFF2c2c3e;
-            ctx.fill(cx, py, cx + catW - 1, py + 12, cc);
-            ctx.drawText(mc.textRenderer, CATS[i], cx + 2, py + 2, 0xFFFFFFFF, false);
-            if (lmb && mx >= cx && mx < cx + catW && my >= py && my < py + 12) {
+            ctx.fill(cx2, py, cx2 + catW - 1, py + 12, cc);
+            ctx.drawText(mc.textRenderer, CATS[i], cx2 + 2, py + 2, 0xFFFFFFFF, false);
+            if (lmb && mx >= cx2 && mx < cx2 + catW && my >= py && my < py + 12) {
                 selectedCat = i; lastClick = now;
             }
-            cx += catW;
+            cx2 += catW;
         }
         py += 13;
 
