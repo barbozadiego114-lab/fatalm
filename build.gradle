@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.7.1'
+    id 'fabric-loom' version '1.8.9'
     id 'java'
 }
 group = 'com.fatal'
@@ -10,10 +10,10 @@ repositories {
     mavenCentral()
 }
 dependencies {
-    minecraft 'com.mojang:minecraft:1.21.1'
-    mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'net.fabricmc:yarn:1.21.11+build.1:v2'
     modImplementation 'net.fabricmc:fabric-loader:0.19.5'
-    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.102.0+1.21.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
 }
 java {
     sourceCompatibility = JavaVersion.VERSION_21
