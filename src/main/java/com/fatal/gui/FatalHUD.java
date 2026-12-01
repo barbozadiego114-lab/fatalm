@@ -19,8 +19,8 @@ public class FatalHUD {
         MinecraftClient mc = MinecraftClient.getInstance();
         double[] x = new double[1], y = new double[1];
         GLFW.glfwGetCursorPos(mc.getWindow().getHandle(), x, y);
-        int scale = mc.getWindow().getScaleFactor();
-        double s = scale <= 0 ? 1.0 : (double) scale;
+        double scale = mc.getWindow().getScaleFactor();
+        double s = scale <= 0.0 ? 1.0 : scale;
         return new double[]{ x[0] / s, y[0] / s };
     }
 
