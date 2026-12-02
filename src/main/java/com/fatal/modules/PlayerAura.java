@@ -2,6 +2,7 @@ package com.fatal.modules;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.particle.ParticleEffect;
 
 public class PlayerAura {
     public boolean enabled = false;
@@ -17,9 +18,10 @@ public class PlayerAura {
         double y = mc.player.getY();
         double z = mc.player.getZ();
         double t = tick * 0.15;
+        ParticleEffect particle = getParticle();
         for (int i = 0; i < 6; i++) {
             double angle = t + (Math.PI * 2.0 / 6) * i;
-            mc.world.addParticle(getParticle(),
+            mc.world.addParticle(particle,
                 x + Math.cos(angle) * 0.6,
                 y + 0.5,
                 z + Math.sin(angle) * 0.6,
@@ -27,7 +29,7 @@ public class PlayerAura {
         }
     }
 
-    private net.minecraft.particle.ParticleEffect getParticle() {
+    private ParticleEffect getParticle() {
         return switch (colorTheme) {
             case 1 -> ParticleTypes.FLAME;
             case 2 -> ParticleTypes.SPLASH;
