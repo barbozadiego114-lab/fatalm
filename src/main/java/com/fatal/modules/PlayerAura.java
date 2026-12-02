@@ -19,7 +19,7 @@ public class PlayerAura {
         double t = tick * 0.15;
         for (int i = 0; i < 6; i++) {
             double angle = t + (Math.PI * 2 / 6) * i;
-            mc.world.addParticle(getParticle(),
+            mc.world.addParticle(getParticle(), false,
                 x + Math.cos(angle) * 0.6, y + 0.5, z + Math.sin(angle) * 0.6,
                 0, 0.05, 0);
         }
