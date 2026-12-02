@@ -7,7 +7,7 @@ public class FreeCam{
     public void tick(MinecraftClient mc){
         if(mc.player==null)return;
         if(enabled&&sp==null){
-            sp=mc.player.getPos();sy=mc.player.getYaw();sp2=mc.player.getPitch();
+            sp=mc.player.position();sy=mc.player.getYaw();sp2=mc.player.getPitch();
             mc.player.noClip=true;mc.player.getAbilities().flying=true;
         }else if(!enabled&&sp!=null){
             mc.player.noClip=false;mc.player.getAbilities().flying=false;

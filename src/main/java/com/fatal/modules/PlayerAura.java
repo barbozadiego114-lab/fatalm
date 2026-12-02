@@ -15,7 +15,7 @@ public class PlayerAura {
         if (!enabled || mc.player == null || mc.world == null) return;
         tick++;
         if (tick % 2 != 0) return;
-        Vec3d pos = mc.player.getPos();
+        Vec3d pos = mc.player.position();
         double t = tick * 0.15;
         for (int i = 0; i < 6; i++) {
             double angle = t + (Math.PI * 2 / 6) * i;
