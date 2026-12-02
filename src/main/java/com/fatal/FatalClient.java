@@ -21,6 +21,7 @@ public class FatalClient implements ClientModInitializer {
     public static BunnyHop bunnyHop; public static FullBright fullBright;
     public static AntiAfk antiAfk; public static Scaffold scaffold;
     public static Tracers tracers;
+    public static InvMove invMove;
     public static FatalHUD hud; public static boolean guiVisible=true;
     @Override public void onInitializeClient(){
         killAura=new KillAura(); aimbot=new Aimbot(); fly=new Fly();
@@ -33,7 +34,7 @@ public class FatalClient implements ClientModInitializer {
         velocity=new Velocity(); speed=new Speed(); jesus=new Jesus();
         highJump=new HighJump(); antiVoid=new AntiVoid(); bunnyHop=new BunnyHop();
         fullBright=new FullBright(); antiAfk=new AntiAfk();
-        scaffold=new Scaffold(); tracers=new Tracers();
+        scaffold=new Scaffold(); invMove=new InvMove(); tracers=new Tracers();
         hud=new FatalHUD();
         ClientTickEvents.END_CLIENT_TICK.register(c->{
             if(c.player==null)return;
