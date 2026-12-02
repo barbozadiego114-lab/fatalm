@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.8.4'
+    id 'fabric-loom' version '1.9.2'
     id 'java'
 }
 group = 'com.fatal'
@@ -17,14 +17,4 @@ dependencies {
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
-}
-loom {
-    accessWidenerPath = null
-}
-configurations.all {
-    resolutionStrategy {
-        force 'org.ow2.asm:asm:9.6'
-        force 'org.ow2.asm:asm-commons:9.6'
-        force 'org.ow2.asm:asm-tree:9.6'
-    }
 }
