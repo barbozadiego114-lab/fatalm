@@ -2,7 +2,6 @@ package com.fatal.modules;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.particle.ParticleTypes;
-import net.minecraft.util.math.Vec3d;
 
 public class PlayerAura {
     public boolean enabled = false;
@@ -15,15 +14,17 @@ public class PlayerAura {
         if (!enabled || mc.player == null || mc.world == null) return;
         tick++;
         if (tick % 2 != 0) return;
-        Vec3d pos = mc.player.position();
+        double x = mc.player.getX();
+        double y = mc.player.getY();
+        double z = mc.player.getZ();
         double t = tick * 0.15;
         for (int i = 0; i < 6; i++) {
             double angle = t + (Math.PI * 2 / 6) * i;
             mc.world.addParticle(
                 getParticle(),
-                pos.x + Math.cos(angle) * 0.6,
-                pos.y + 0.5,
-                pos.z + Math.sin(angle) * 0.6,
+                x + Math.cos(angle) * 0.6,
+                y + 0.5,
+                z + Math.sin(angle) * 0.6,
                 0, 0.05, 0
             );
         }
