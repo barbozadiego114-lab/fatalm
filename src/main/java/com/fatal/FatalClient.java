@@ -1,9 +1,11 @@
 package com.fatal;
+
 import com.fatal.gui.FatalHUD;
 import com.fatal.modules.*;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+
 public class FatalClient implements ClientModInitializer {
     public static KillAura killAura;
     public static Aimbot aimbot;
@@ -28,24 +30,57 @@ public class FatalClient implements ClientModInitializer {
     public static XRay xray;
     public static FatalHUD hud;
     public static boolean guiVisible = true;
+
     @Override
     public void onInitializeClient() {
-        killAura=new KillAura(); aimbot=new Aimbot(); fly=new Fly();
-        boatFly=new BoatFly(); autoMace=new AutoMace(); freeCam=new FreeCam();
-        wings=new Wings(); playerAura=new PlayerAura(); worldTheme=new WorldTheme();
-        antiKB=new AntiKB(); criticals=new Criticals(); noFall=new NoFall();
-        sprint=new Sprint(); spider=new Spider(); autoArmor=new AutoArmor();
-        autoTotem=new AutoTotem(); chestESP=new ChestESP(); nametags=new Nametags();
-        autoFarm=new AutoFarm(); chestStealer=new ChestStealer(); xray=new XRay();
-        hud=new FatalHUD();
+        killAura      = new KillAura();
+        aimbot        = new Aimbot();
+        fly           = new Fly();
+        boatFly       = new BoatFly();
+        autoMace      = new AutoMace();
+        freeCam       = new FreeCam();
+        wings         = new Wings();
+        playerAura    = new PlayerAura();
+        worldTheme    = new WorldTheme();
+        antiKB        = new AntiKB();
+        criticals     = new Criticals();
+        noFall        = new NoFall();
+        sprint        = new Sprint();
+        spider        = new Spider();
+        autoArmor     = new AutoArmor();
+        autoTotem     = new AutoTotem();
+        chestESP      = new ChestESP();
+        nametags      = new Nametags();
+        autoFarm      = new AutoFarm();
+        chestStealer  = new ChestStealer();
+        xray          = new XRay();
+        hud           = new FatalHUD();
+
         ClientTickEvents.END_CLIENT_TICK.register(c -> {
-            if(c.player==null)return;
-            killAura.tick(c); aimbot.tick(c); fly.tick(c); boatFly.tick(c);
-            autoMace.tick(c); freeCam.tick(c); wings.tick(c); playerAura.tick(c);
-            antiKB.tick(c); criticals.tick(c); noFall.tick(c); sprint.tick(c);
-            spider.tick(c); autoArmor.tick(c); autoTotem.tick(c);
-            chestESP.tick(c); nametags.tick(c); autoFarm.tick(c); chestStealer.tick(c);
+            if (c.player == null) return;
+            killAura.tick(c);
+            aimbot.tick(c);
+            fly.tick(c);
+            boatFly.tick(c);
+            autoMace.tick(c);
+            freeCam.tick(c);
+            wings.tick(c);
+            playerAura.tick(c);
+            antiKB.tick(c);
+            criticals.tick(c);
+            noFall.tick(c);
+            sprint.tick(c);
+            spider.tick(c);
+            autoArmor.tick(c);
+            autoTotem.tick(c);
+            chestESP.tick(c);
+            nametags.tick(c);
+            autoFarm.tick(c);
+            chestStealer.tick(c);
         });
-        HudRenderCallback.EVENT.register((m,t)->{if(guiVisible)hud.render(m);});
+
+        HudRenderCallback.EVENT.register((m, t) -> {
+            if (guiVisible) hud.render(m);
+        });
     }
 }

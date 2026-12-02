@@ -18,10 +18,10 @@ public class PlayerAura {
         double y = mc.player.getY();
         double z = mc.player.getZ();
         double t = tick * 0.15;
-        ParticleEffect particle = getParticle();
+        ParticleEffect p = getParticle();
         for (int i = 0; i < 6; i++) {
             double angle = t + (Math.PI * 2.0 / 6) * i;
-            mc.world.addParticle(particle,
+            mc.world.addParticle(p,
                 x + Math.cos(angle) * 0.6,
                 y + 0.5,
                 z + Math.sin(angle) * 0.6,
