@@ -21,6 +21,8 @@ public class FatalClient implements ClientModInitializer {
     public static BunnyHop bunnyHop; public static FullBright fullBright;
     public static AntiAfk antiAfk; public static Scaffold scaffold;
     public static Tracers tracers;
+    public static Reach reach;
+    public static FpsBoost fpsBoost;
     public static InvMove invMove;
     public static FatalHUD hud; public static boolean guiVisible=true;
     @Override public void onInitializeClient(){
@@ -34,7 +36,7 @@ public class FatalClient implements ClientModInitializer {
         velocity=new Velocity(); speed=new Speed(); jesus=new Jesus();
         highJump=new HighJump(); antiVoid=new AntiVoid(); bunnyHop=new BunnyHop();
         fullBright=new FullBright(); antiAfk=new AntiAfk();
-        scaffold=new Scaffold(); invMove=new InvMove(); tracers=new Tracers();
+        scaffold=new Scaffold(); invMove=new InvMove(); reach=new Reach(); fpsBoost=new FpsBoost(); tracers=new Tracers();
         hud=new FatalHUD();
         ClientTickEvents.END_CLIENT_TICK.register(c->{
             if(c.player==null)return;
@@ -45,7 +47,7 @@ public class FatalClient implements ClientModInitializer {
             chestESP.tick(c); nametags.tick(c); autoFarm.tick(c);
             chestStealer.tick(c); velocity.tick(c); speed.tick(c);
             jesus.tick(c); highJump.tick(c); antiVoid.tick(c);
-            bunnyHop.tick(c); fullBright.tick(c); antiAfk.tick(c);
+            bunnyHop.tick(c); reach.tick(c); fpsBoost.tick(c); fullBright.tick(c); antiAfk.tick(c);
         });
         HudRenderCallback.EVENT.register((m,t)->{if(guiVisible)hud.render(m);});
     }
