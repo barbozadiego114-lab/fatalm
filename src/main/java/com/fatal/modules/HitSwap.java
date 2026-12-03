@@ -11,7 +11,7 @@ public class HitSwap {
         for (int i = 0; i < 9; i++) {
             ItemStack stack = inv.getStack(i);
             if (stack.isIn(ItemTags.SWORDS) || stack.isIn(ItemTags.AXES)) {
-                mc.player.getInventory().selectedSlot = i;
+                inv.selectedSlot = i;
                 break;
             }
         }

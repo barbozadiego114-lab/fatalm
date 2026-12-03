@@ -1,7 +1,7 @@
 package com.fatal.modules;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.particle.ParticleManager;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.particle.SimpleParticleType;
 
 public class PlayerAura {
     public boolean enabled = false;
@@ -13,7 +13,7 @@ public class PlayerAura {
     public void nextTheme() { theme = (theme + 1) % THEMES.length; }
 
     public void tick(MinecraftClient mc) {
-        if (!enabled || mc.player == null) return;
+        if (!enabled || mc.player == null || mc.world == null) return;
         long now = System.currentTimeMillis();
         if (now - lastSpawn < 50) return;
         lastSpawn = now;
@@ -21,32 +21,22 @@ public class PlayerAura {
         double y = mc.player.getY() + mc.player.getHeight() / 2.0;
         double z = mc.player.getZ();
         double r = 0.6;
+        SimpleParticleType p = getParticle();
         for (int i = 0; i < 6; i++) {
             double angle = (Math.PI * 2 / 6) * i + (now * 0.003);
             double px = x + Math.cos(angle) * r;
             double pz = z + Math.sin(angle) * r;
-            float[] vel = getColor();
-            mc.world.addParticle(getParticle(), px, y, pz, vel[0], vel[1], vel[2]);
+            mc.world.addParticle(p, px, y, pz, 0, 0.02, 0);
         }
     }
 
-    private net.minecraft.particle.ParticleEffect getParticle() {
+    private SimpleParticleType getParticle() {
         return switch (theme) {
             case 1 -> ParticleTypes.FLAME;
             case 2 -> ParticleTypes.WITCH;
             case 3 -> ParticleTypes.CLOUD;
-            case 4 -> ParticleTypes.DRIPPING_WATER;
+            case 4 -> ParticleTypes.SPLASH;
             default -> ParticleTypes.COMPOSTER;
-        };
-    }
-
-    private float[] getColor() {
-        return switch (theme) {
-            case 1 -> new float[]{0.05f, 0, 0};
-            case 2 -> new float[]{0.02f, 0, 0.05f};
-            case 3 -> new float[]{0.02f, 0.02f, 0.02f};
-            case 4 -> new float[]{0, 0.02f, 0.05f};
-            default -> new float[]{0, 0.05f, 0};
         };
     }
 }
