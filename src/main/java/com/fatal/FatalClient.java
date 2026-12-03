@@ -20,12 +20,14 @@ public class FatalClient implements ClientModInitializer {
     public static HighJump highJump; public static AntiVoid antiVoid;
     public static BunnyHop bunnyHop; public static FullBright fullBright;
     public static AntiAfk antiAfk; public static Scaffold scaffold;
-    public static Tracers tracers;
-    public static Reach reach;
-    public static FpsBoost fpsBoost;
-    public static InvMove invMove;
-    public static FatalHUD hud; public static boolean guiVisible=true;
-    @Override public void onInitializeClient(){
+    public static Tracers tracers; public static Reach reach;
+    public static FpsBoost fpsBoost; public static InvMove invMove;
+    public static AutoAnchor autoAnchor; public static HoverTotem hoverTotem;
+    public static TriggerBot triggerBot; public static OverTick overTick;
+    public static BackTrack backTrack; public static HitSwap hitSwap;
+    public static FatalHUD hud; public static boolean guiVisible = true;
+
+    @Override public void onInitializeClient() {
         killAura=new KillAura(); aimbot=new Aimbot(); fly=new Fly();
         boatFly=new BoatFly(); autoMace=new AutoMace(); freeCam=new FreeCam();
         wings=new Wings(); playerAura=new PlayerAura(); worldTheme=new WorldTheme();
@@ -36,19 +38,25 @@ public class FatalClient implements ClientModInitializer {
         velocity=new Velocity(); speed=new Speed(); jesus=new Jesus();
         highJump=new HighJump(); antiVoid=new AntiVoid(); bunnyHop=new BunnyHop();
         fullBright=new FullBright(); antiAfk=new AntiAfk();
-        scaffold=new Scaffold(); invMove=new InvMove(); reach=new Reach(); fpsBoost=new FpsBoost(); tracers=new Tracers();
+        scaffold=new Scaffold(); tracers=new Tracers(); reach=new Reach();
+        fpsBoost=new FpsBoost(); invMove=new InvMove();
+        autoAnchor=new AutoAnchor(); hoverTotem=new HoverTotem();
+        triggerBot=new TriggerBot(); overTick=new OverTick();
+        backTrack=new BackTrack(); hitSwap=new HitSwap();
         hud=new FatalHUD();
-        ClientTickEvents.END_CLIENT_TICK.register(c->{
-            if(c.player==null)return;
+        ClientTickEvents.END_CLIENT_TICK.register(c -> {
+            if (c.player == null) return;
             killAura.tick(c); aimbot.tick(c); fly.tick(c); boatFly.tick(c);
             autoMace.tick(c); freeCam.tick(c); wings.tick(c); playerAura.tick(c);
             antiKB.tick(c); criticals.tick(c); noFall.tick(c); sprint.tick(c);
-            spider.tick(c); autoArmor.tick(c); autoTotem.tick(c);
+            spider.tick(c); autoArmor.tick(c); autoTotem.tick(c); hoverTotem.tick(c);
             chestESP.tick(c); nametags.tick(c); autoFarm.tick(c);
             chestStealer.tick(c); velocity.tick(c); speed.tick(c);
             jesus.tick(c); highJump.tick(c); antiVoid.tick(c);
-            bunnyHop.tick(c); reach.tick(c); fpsBoost.tick(c); fullBright.tick(c); antiAfk.tick(c);
+            bunnyHop.tick(c); fullBright.tick(c); antiAfk.tick(c);
+            reach.tick(c); fpsBoost.tick(c); triggerBot.tick(c);
+            overTick.tick(c); hitSwap.tick(c); autoAnchor.tick(c);
         });
-        HudRenderCallback.EVENT.register((m,t)->{if(guiVisible)hud.render(m);});
+        HudRenderCallback.EVENT.register((m,t) -> { if (guiVisible) hud.render(m); });
     }
 }
