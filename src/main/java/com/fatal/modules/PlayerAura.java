@@ -26,7 +26,7 @@ public class PlayerAura {
             double angle = (Math.PI * 2.0 / 6.0) * i + (now * 0.003);
             double px = x + Math.cos(angle) * r;
             double pz = z + Math.sin(angle) * r;
-            mc.world.addParticle(p, px, y, pz, 0.0, 0.02, 0.0);
+            mc.particleManager.addParticle(p, px, y, pz, 0.0, 0.02, 0.0);
         }
     }
 
