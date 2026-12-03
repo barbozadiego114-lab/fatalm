@@ -1,7 +1,9 @@
 package com.fatal.modules;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.entity.player.PlayerInventory;
+
 public class HoverTotem {
     public boolean enabled = false;
     public void tick(MinecraftClient mc) {
