@@ -1,7 +1,7 @@
 package com.fatal.modules;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
-import net.minecraft.particle.SimpleParticleType;
 
 public class PlayerAura {
     public boolean enabled = false;
@@ -21,16 +21,16 @@ public class PlayerAura {
         double y = mc.player.getY() + mc.player.getHeight() / 2.0;
         double z = mc.player.getZ();
         double r = 0.6;
-        SimpleParticleType p = getParticle();
+        ParticleEffect p = getParticle();
         for (int i = 0; i < 6; i++) {
-            double angle = (Math.PI * 2 / 6) * i + (now * 0.003);
+            double angle = (Math.PI * 2.0 / 6.0) * i + (now * 0.003);
             double px = x + Math.cos(angle) * r;
             double pz = z + Math.sin(angle) * r;
-            mc.world.addParticle(p, false, false, px, y, pz, 0, 0.02, 0);
+            mc.world.addParticle(p, px, y, pz, 0.0, 0.02, 0.0);
         }
     }
 
-    private SimpleParticleType getParticle() {
+    private ParticleEffect getParticle() {
         return switch (theme) {
             case 1 -> ParticleTypes.FLAME;
             case 2 -> ParticleTypes.WITCH;
