@@ -1,8 +1,6 @@
 package com.fatal.modules;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.SwordItem;
-import net.minecraft.item.AxeItem;
 import net.minecraft.registry.tag.ItemTags;
 
 public class HitSwap {
