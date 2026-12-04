@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "fatal",
+  "version": "2.0.0",
+  "name": "FATAL CLIENTE",
+  "description": "FATAL CLIENTE 2.0 — Ghost Client para Minecraft 1.21.1",
+  "environment": "client",
+  "entrypoints": {
+    "main":   ["com.fatal.FatalMod"],
+    "client": ["com.fatal.FatalClient"]
+  },
+  "mixins": ["fatal.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api":   "*",
+    "minecraft":    "1.21.1"
+  },
+  "icon": "assets/fatal/icon.png"
+}
