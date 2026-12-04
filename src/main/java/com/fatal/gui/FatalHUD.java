@@ -30,39 +30,50 @@ public class FatalHUD {
         if(GLFW.glfwGetKey(h,PANIC_KEY)==GLFW.GLFW_PRESS&&now-lastPanic>500){
             lastPanic=now;SelfDestruct.execute();return;
         }
+
         boolean menuDown=GLFW.glfwGetKey(h,MENU_KEY)==GLFW.GLFW_PRESS;
-        if(menuDown&&!menuKeyWasDown&&now-lastToggle>300){
-            FatalClient.guiVisible=!FatalClient.guiVisible;lastToggle=now;
+        if(menuDown&&!menuKeyWasDown&&now-lastToggle>400){
+            FatalClient.guiVisible=!FatalClient.guiVisible;
+            lastToggle=now;
         }
         menuKeyWasDown=menuDown;
+
         if(!FatalClient.guiVisible)return;
 
         double[] m=mp(mc);double mx=m[0],my=m[1];
-        boolean lmb=GLFW.glfwGetMouseButton(h,GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS&&now-lastClick>200;
+        boolean lmb=GLFW.glfwGetMouseButton(h,GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS&&now-lastClick>150;
 
-        int px=4,py=4,cw=82,ch=13,panelH=CATS.length*ch+22;
-        ctx.fill(px,py,px+cw,py+panelH,0xEE1a0000);
-        ctx.drawText(mc.textRenderer,"§c§lFATAL",px+5,py+4,0xFFFF3333,false);
+        // painel esquerdo — categorias
+        int px=4,py=4,cw=110,ch=14,panelH=CATS.length*ch+20;
+        ctx.fill(px,py,px+cw,py+panelH,0xEE0D0D0D);
+        ctx.fill(px,py,px+cw,py+1,0xFFAA0000);
+        ctx.drawText(mc.textRenderer,"§c§lFATAL §7client",px+5,py+5,0xFFFF3333,false);
         py+=16;
         for(int i=0;i<CATS.length;i++){
             boolean sel=i==selectedCat;
-            ctx.fill(px,py,px+cw,py+ch,sel?0xFFAA0000:0xAA330000);
-            if(sel)ctx.fill(px,py,px+2,py+ch,0xFFFF5555);
-            ctx.drawText(mc.textRenderer,(sel?"§f":"§8")+CATS[i],px+7,py+2,0xFFFFFFFF,false);
+            int bg=sel?0xFF1A1A1A:0xFF111111;
+            ctx.fill(px,py,px+cw,py+ch,bg);
+            if(sel){
+                ctx.fill(px,py,px+2,py+ch,0xFFFF3333);
+                ctx.fill(px,py,px+cw,py+1,0x44FF3333);
+            }
+            ctx.drawText(mc.textRenderer,(sel?"§f":"§7")+CATS[i],px+8,py+3,0xFFFFFFFF,false);
             if(lmb&&mx>=px&&mx<px+cw&&my>=py&&my<py+ch){selectedCat=i;lastClick=now;}
             py+=ch;
         }
 
-        int rx=px+cw+2,ry=4,rw=160;
-        ctx.fill(rx,ry,rx+rw,ry+320,0xEE150000);
-        ctx.drawText(mc.textRenderer,"§c"+CATS[selectedCat],rx+5,ry+3,0xFFFF5555,false);
+        // painel direito — módulos
+        int rx=4+cw+3,ry=4,rw=170;
+        ctx.fill(rx,ry,rx+rw,ry+320,0xEE0D0D0D);
+        ctx.fill(rx,ry,rx+rw,ry+1,0xFFAA0000);
+        ctx.drawText(mc.textRenderer,"§c"+CATS[selectedCat],rx+5,ry+4,0xFFFF5555,false);
         ry+=14;
 
         switch(selectedCat){
             case 0->{
                 ry=r(ctx,mc,"Fly",rx,ry,mx,my,lmb,now,()->FatalClient.fly.enabled^=true,FatalClient.fly.enabled,rw);
                 ry=r(ctx,mc,"Boat Fly",rx,ry,mx,my,lmb,now,()->FatalClient.boatFly.enabled^=true,FatalClient.boatFly.enabled,rw);
-                ry=slider(ctx,mc,"Vel Barco",rx,ry,mx,my,rw,FatalClient.boatFly.speed,0.5f,3.0f,v->FatalClient.boatFly.speed=v);
+                ry=slider(ctx,mc,"Vel Barco "+String.format("%.1f",FatalClient.boatFly.speed),rx,ry,mx,my,rw,FatalClient.boatFly.speed,0.5f,3.0f,v->FatalClient.boatFly.speed=v);
                 ry=r(ctx,mc,"Speed",rx,ry,mx,my,lmb,now,()->FatalClient.speed.enabled^=true,FatalClient.speed.enabled,rw);
                 ry=r(ctx,mc,"Sprint",rx,ry,mx,my,lmb,now,()->FatalClient.sprint.enabled^=true,FatalClient.sprint.enabled,rw);
                 ry=r(ctx,mc,"No Fall",rx,ry,mx,my,lmb,now,()->FatalClient.noFall.enabled^=true,FatalClient.noFall.enabled,rw);
@@ -113,33 +124,36 @@ public class FatalHUD {
             case 5->{
                 ry=r(ctx,mc,"Aura §7["+FatalClient.playerAura.getThemeName()+"]",rx,ry,mx,my,lmb,now,
                     ()->{if(FatalClient.playerAura.enabled)FatalClient.playerAura.nextTheme();else FatalClient.playerAura.enabled=true;},FatalClient.playerAura.enabled,rw);
-                ctx.fill(rx,ry,rx+rw,ry+12,0xAA550000);
-                ctx.drawText(mc.textRenderer,"§c[DEL] §fSelf Destruct",rx+5,ry+2,0xFFFF5555,false);
+                ctx.fill(rx,ry,rx+rw,ry+13,0xFF1A0000);
+                ctx.drawText(mc.textRenderer,"§c[DEL] §fSelf Destruct",rx+5,ry+3,0xFFFF5555,false);
             }
         }
     }
 
     private int r(DrawContext ctx,MinecraftClient mc,String n,int x,int y,double mx,double my,boolean lmb,long now,Runnable a,boolean on,int w){
-        ctx.fill(x,y,x+w,y+12,on?0xCC660000:0xCC1a0000);
-        if(on)ctx.fill(x,y,x+2,y+12,0xFFFF3333);
-        ctx.drawText(mc.textRenderer,"§f"+n,x+5,y+2,on?0xFFFFFFFF:0xFF777777,false);
-        ctx.drawText(mc.textRenderer,on?"§c■":"§7■",x+w-10,y+2,0xFFFFFFFF,false);
-        if(lmb&&mx>=x&&mx<x+w&&my>=y&&my<y+12){a.run();lastClick=now;}
-        return y+13;
+        ctx.fill(x,y,x+w,y+13,on?0xFF1A1A1A:0xFF111111);
+        if(on){
+            ctx.fill(x,y,x+2,y+13,0xFFFF3333);
+            ctx.fill(x,y,x+w,y+1,0x33FF3333);
+        }
+        ctx.drawText(mc.textRenderer,"§f"+n,x+8,y+3,on?0xFFFFFFFF:0xFF888888,false);
+        ctx.drawText(mc.textRenderer,on?"§c■":"§8■",x+w-10,y+3,0xFFFFFFFF,false);
+        if(lmb&&mx>=x&&mx<x+w&&my>=y&&my<y+13){a.run();lastClick=now;}
+        return y+14;
     }
 
     private int slider(DrawContext ctx,MinecraftClient mc,String label,int x,int y,double mx,double my,int w,float val,float min,float max,java.util.function.Consumer<Float> setter){
-        ctx.fill(x,y,x+w,y+10,0xAA220000);
-        ctx.drawText(mc.textRenderer,"§8"+label,x+3,y+1,0xFFAAAAAA,false);
-        int sw=w-6; int filled=(int)(sw*(val-min)/(max-min));
-        ctx.fill(x+3,y+6,x+3+sw,y+8,0xFF440000);
-        ctx.fill(x+3,y+6,x+3+filled,y+8,0xFFFF3333);
+        ctx.fill(x,y,x+w,y+11,0xFF0D0D0D);
+        ctx.drawText(mc.textRenderer,"§8"+label,x+5,y+2,0xFFAAAAAA,false);
+        int sw=w-8; int filled=(int)(sw*(val-min)/(max-min));
+        ctx.fill(x+4,y+7,x+4+sw,y+9,0xFF333333);
+        ctx.fill(x+4,y+7,x+4+filled,y+9,0xFFFF3333);
         if(GLFW.glfwGetMouseButton(mc.getWindow().getHandle(),GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS
-            &&mx>=x+3&&mx<=x+3+sw&&my>=y&&my<=y+10){
-            float newVal=min+(float)((mx-(x+3))/sw)*(max-min);
+            &&mx>=x+4&&mx<=x+4+sw&&my>=y&&my<=y+11){
+            float newVal=min+(float)((mx-(x+4))/sw)*(max-min);
             setter.accept(Math.max(min,Math.min(max,newVal)));
-            lastClick=System.currentTimeMillis()-150;
+            lastClick=System.currentTimeMillis()-100;
         }
-        return y+11;
+        return y+12;
     }
 }
