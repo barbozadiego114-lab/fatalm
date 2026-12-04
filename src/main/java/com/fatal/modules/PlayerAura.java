@@ -27,7 +27,11 @@ public class PlayerAura {
             double px = x + Math.cos(angle) * r;
             double pz = z + Math.sin(angle) * r;
             final double fpx = px, fpy = y, fpz = pz;
-            mc.execute(() -> mc.world.addParticle(p, fpx, fpy, fpz, 0.0, 0.03, 0.0));
+            final ParticleEffect fp = p;
+            mc.execute(() -> {
+                if (mc.world != null)
+                    mc.world.addParticle(fp, true, fpx, fpy, fpz, 0.0, 0.03, 0.0);
+            });
         }
     }
 
