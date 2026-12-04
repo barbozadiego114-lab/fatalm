@@ -29,8 +29,8 @@ public class PlayerAura {
             final double fpx = px, fpy = y, fpz = pz;
             final ParticleEffect fp = p;
             mc.execute(() -> {
-                if (mc.world != null)
-                    mc.world.addParticle(fp, true, fpx, fpy, fpz, 0.0, 0.03, 0.0);
+                if (mc.particleManager != null)
+                    mc.particleManager.addParticle(fp, fpx, fpy, fpz, 0.0, 0.03, 0.0);
             });
         }
     }
